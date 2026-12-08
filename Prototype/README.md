@@ -1,6 +1,6 @@
 # Folio prototype
 
-Open `index.html` in a desktop browser with JavaScript and local storage enabled. Quill is bundled. Manuscripts, edits, and shortcut preferences are saved in the browser used to open Folio. For the larger example, choose **File → Open manuscript → The Tidemaker — Presentation Demo**. It starts with 13 chapters, 13 threads, and 42 annotations.
+Open `index.html` in a desktop browser with JavaScript and local storage enabled. Quill is bundled. Manuscripts, edits, and shortcut preferences are saved in the browser used to open Folio. Folio opens the presentation demo on first launch. To reopen it, choose **File → Open manuscript → The Tidemaker — Presentation Demo**. It starts with 13 chapters, 13 threads, and 42 annotations.
 
 ## Code structure
 

@@ -24,8 +24,10 @@ const seeds=[[0,2,'Broken watch','Setup'],[2,1,'Broken watch','Callback'],[4,0,'
 for(const [c,[title,...lines]] of scenes.entries()){
  const ops=[];for(const [i,line] of lines.entries()){const seed=seeds.find(x=>x[0]===c&&x[1]===i),op={insert:line};if(seed){const id=uid();sample.notes.push({id,c,name:seed[2],role:seed[3],type:'Foreshadowing',character:'Mara',purpose:'',importance:'Normal',plan:seed[2]==='Missing photograph'?'5':''});op.attributes={anchor:id}}ops.push(op,{insert:'\n'})}sample.chapters.push({title,ops})
 }
-let library=JSON.parse(localStorage.getItem('folio-v1')||'null')||{books:[sample],active:0,key:'Alt+A'}, book=library.books[library.active],ch=0,view='timeline',zoom=1,loading=false,range=null,selected=null;
+const savedLibrary=JSON.parse(localStorage.getItem('folio-v1')||'null');
+let library=savedLibrary||{books:[sample],active:0,key:'Alt+A'}, book=library.books[library.active],ch=0,view='timeline',zoom=1,loading=false,range=null,selected=null;
 installPresentationManuscript(library);
+if(!savedLibrary)library.active=library.books.findIndex(manuscript=>manuscript.exampleId==='tidemaker-presentation-v1');
 simplifyDemoThreadNames(library);
 book=library.books[library.active];
 let returnPosition=null;
