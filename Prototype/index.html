@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · Manuscript studio</title><link rel="stylesheet" href="vendor/quill.core.css"><link rel="stylesheet" href="style.css"><header><strong>❦ &nbsp; Folio</strong><span class="crumb">Manuscripts　/　<b id="book"></b></span><small id="saved">Saved locally</small></header><nav id="menus"></nav><div class="tools"><button data-act="Undo">↶</button><button data-act="Redo">↷</button><i></i><select id="heading" aria-label="Paragraph style"><option>Normal text</option><option>Heading 1</option><option>Heading 2</option></select><select id="fontFamily" aria-label="Font family"><option>Georgia</option><option>Sans serif</option><option>Monospace</option></select><select id="fontSize" aria-label="Text size"><option>Small</option><option selected>Normal</option><option>Large</option><option>Huge</option></select><input id="ink" aria-label="Text color" type="color" value="#302e2a"><button data-act="Bold"><b>B</b></button><button data-act="Italic"><em>I</em></button><button data-act="Underline"><u>U</u></button><i></i><div class="menu"><button data-menu="Alignment" aria-label="Paragraph alignment" aria-haspopup="true" aria-expanded="false"><span class="align-icon" data-align="left" aria-hidden="true"></span> ▾</button></div><i></i><button data-act="Add annotation">✎　Annotate</button><button data-act="Timeline">Overview</button></div><main><aside id="outline"><div class="section"><label>MANUSCRIPT</label><button id="collapseOutline" aria-label="Hide chapters" aria-controls="outline">‹</button></div><h2 id="sideTitle"></h2><div class="section"><span id="chapterHeading"></span><button data-act="New chapter" title="Add chapter">＋</button></div><div id="chapters"></div></aside><div id="outlineResize" role="separator" aria-label="Chapter sidebar width" aria-orientation="vertical" tabindex="0"></div><button id="expandOutline" hidden aria-label="Show chapters" aria-controls="outline">›</button><div class="editor-pane"><article><label id="chapterNo"></label><input id="chapterTitle" aria-label="Chapter title"><div id="editor"></div></article><div id="passageReturn" hidden><button type="button" id="returnToPassage"></button><button type="button" id="dismissPassageReturn" aria-label="Dismiss return to passage">×</button></div></div><div id="divider" title="Drag to resize"></div><section id="panel"><div class="section"><label>NARRATIVE OVERVIEW</label><button data-act="Timeline" aria-label="Close overview">×</button></div><h1>Story threads</h1><div class="tabs"><button id="timeline">Timeline</button><button id="table">Table</button><button id="analysis">Analysis</button></div><div class="overview-controls"><input type="search" id="threadSearch" aria-label="Search threads" placeholder="Search threads…"><div class="filters"><select id="type" aria-label="Filter by category"></select><select id="status" aria-label="Filter by status"></select></div><label class="overview-sort">Sort by <select id="threadSort"><option value="first">First Appearance</option><option value="name">Name (A–Z)</option><option value="unresolved">Unresolved First</option><option value="planned">Earliest Planned Payoff</option><option value="last">Most Recent Appearance</option><option value="count">Most Passages</option><option value="span">Longest Span</option></select></label></div><div id="plot"></div><div id="details"></div></section></main><section id="analysisChapter" aria-labelledby="analysisChapterHeading" hidden><button id="closeAnalysisChapter" type="button" aria-label="Close chapter details">×</button><div id="analysisChapterContent"></div></section><footer><span id="count"></span><span>Local workspace</span></footer><div id="colorLegend"><button id="colorLegendToggle" type="button" aria-label="Annotation color legend" aria-controls="colorLegendPanel" aria-expanded="false">ⓘ</button><section id="colorLegendPanel" aria-labelledby="colorLegendTitle" hidden><h2 id="colorLegendTitle">Annotation Colors</h2><h3>Category</h3><ul id="legendCategories"></ul></section></div><dialog id="modal"><form id="form"><h2 id="dialogTitle"></h2><div id="fields"></div><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div></form></dialog><dialog id="planError" aria-labelledby="planErrorTitle" aria-describedby="planErrorText planRangeOrder"><form method="dialog"><h2 id="planErrorTitle">Check the planned payoff</h2><p id="planErrorText">Enter a number starting at 1, or a range such as 3–7.</p><p id="planRangeOrder">The end chapter must be at least the start chapter.</p><div class="actions"><button class="primary" autofocus>Back</button></div></form></dialog><dialog id="quickGuide" aria-labelledby="guideTitle">
+<form method="dialog">
+<h2 id="guideTitle">Quick Guide</h2>
+<div class="guide-body">
+<section>
+<div><h3>Mark a passage</h3><ul>
+<li>Select a phrase and choose <strong>Annotate</strong> (<kbd id="guideShortcut"></kbd>).</li>
+<li>Choose an existing story thread or type a new name.</li>
+<li>Choose <strong>Setup</strong> to plant a clue, <strong>Payoff</strong> to resolve one, or <strong>Mention</strong> to record an appearance. Click <strong>Save</strong>.</li>
+</ul></div>
+</section>
+<section>
+<div><h3>Read a highlight</h3><ul>
+<li>Hold <kbd>Alt</kbd> and hover over a highlighted passage to preview its card.</li>
+<li><strong>Alt + click</strong> to keep it open and edit it. You can also right-click and choose <strong>View annotation</strong>.</li>
+<li>Expand <strong>Related passages</strong> to see where else the thread appears. A regular click in the text places your cursor.</li>
+</ul></div><img src="guide/card.png" alt="Highlighted watch passage above its open annotation card.">
+</section>
+<section>
+<div><h3>Follow a thread and come back</h3><ul>
+<li>In <strong>Overview → Timeline</strong>, click a marker to read the exact passage.</li>
+<li>In <strong>Table</strong>, click the passage count and choose an occurrence.</li>
+<li>Click <strong>Return to Ch. …</strong> in the editor to resume where you started.</li>
+</ul></div><img src="guide/return.png" alt="Return to Ch. 5 button in the editor.">
+</section>
+<section>
+<div><h3>Explore a chapter</h3><ul>
+<li>In <strong>Analysis</strong>, click a chart column or a chapter number below it.</li>
+<li>Read that chapter’s counts in the panel. Choose <strong>Open chapter</strong> when you want to go there.</li>
+</ul></div><img src="guide/chapter.png" alt="Chapter detail panel showing annotation counts, roles, and chapter navigation.">
+</section>
+</div>
+<div class="guide-actions"><label><input type="checkbox" id="skipGuide"> Don't show automatically again</label><button class="primary" autofocus>Done</button></div>
+</form></dialog>
+<dialog id="wordDialog" aria-labelledby="wordTitle"><form method="dialog"><h2 id="wordTitle">Word count</h2><p id="wordBook"></p><p class="word-total">Manuscript　<strong id="wordTotal"></strong> words</p><p class="word-total"><span id="wordChapter"></span>　<strong id="chapterWords"></strong> words</p><div class="actions"><button class="primary" autofocus>Done</button></div></form></dialog><div id="unlinkToast" hidden><span role="status">Annotation unlinked.</span><button id="undoUnlink" type="button">Undo</button></div><script src="vendor/quill.js"></script><script src="analysis.js"></script><script src="demo-manuscript.js"></script><script src="app.js"></script></html>
+
+
+
+
